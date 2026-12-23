@@ -32,7 +32,7 @@
     "doi": "10.1145/3372297.3423354",
     "catalogId": "CL12131",
     "checkedUtc": "2026-12-23",
-    "note": "An attacker who copies a phone's full state can later impersonate its owner in most apps built on the Double Ratchet, a gap between protocol and deployed app like the one Exhibit C shows; the paper also gives a ratchet that detects the clone."
+    "note": "An attacker who copies a phone's full state, the kind of device compromise Exhibit B starts from, can later impersonate its owner in most deployed messaging apps, even those built on the Double Ratchet, whose post-compromise security should stop it; the paper also gives a ratchet that detects the clone."
   },
   {
     "label": "X25519 component",
