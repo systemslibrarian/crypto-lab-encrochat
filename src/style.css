@@ -111,22 +111,29 @@ body {
   font-size: 1.1rem;
 }
 
-/* Scope base element rules to #app so they never fight the always-dark topbar. */
-#app {
-  display: block;
+/* The content column: <main id="app"> and, after it, Further reading, Related
+   demos and the footer share one left edge and one width. */
+.page-column {
   max-width: 62rem;
   margin: 0 auto;
-  padding: 0 clamp(1rem, 4vw, 2rem) 3rem;
+  padding: 0 clamp(1rem, 4vw, 2rem);
+}
+
+/* Scope base element rules to #app so they never fight the always-dark topbar.
+   The link rules take :where(#app) so a classed link (the exhibit strip) keeps
+   its own look without a second copy of its rules. */
+#app {
+  display: block;
 }
 #app p {
   margin: 0 0 0.6rem;
 }
-#app a {
+:where(#app) a {
   color: var(--accent-text);
   text-decoration: underline; /* inline links: never colour alone */
   text-underline-offset: 2px;
 }
-#app a:hover {
+:where(#app) a:hover {
   color: var(--text);
 }
 
@@ -207,6 +214,63 @@ body {
 /* ── Sections & panels ────────────────────────────────────────────────────── */
 .section {
   margin: 2.25rem 0 0;
+  scroll-margin-top: 5rem; /* a strip link lands the exhibit just under the sticky top bar */
+}
+
+/* ── Exhibit strip ────────────────────────────────────────────────────────── */
+/* The strip. --strip-line is the cell boundary: map it to the lab's control-border colour, which must reach 3:1
+   against the page background and against a cell, hovered or not (the lab's non-text contrast gate measures it).
+   Each cell draws its own top and left line; the list draws the right and bottom edge, so every cell keeps a 3:1 edge. */
+.exhibit-strip { --strip-line: var(--control-border, var(--border-strong, var(--border))); margin: 1.25rem 0; }
+.exhibit-strip > ol,
+.exhibit-strip[role="tablist"] {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  list-style: none;
+  border-right: 1px solid var(--strip-line);
+  border-bottom: 1px solid var(--strip-line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.exhibit-strip > ol { margin: 0; }
+.exhibit-strip > ol > li { display: flex; }
+.exhibit-strip-item {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: .65rem .7rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  box-shadow: inset 1px 1px 0 var(--strip-line);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: .8rem;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text-dim); font-size: .68rem; letter-spacing: .08em; }
+.exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+.exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.exhibit-strip-item[aria-selected="true"],
+.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent); }
+.exhibit-strip-item[aria-selected="true"] .exhibit-strip-num { color: var(--accent); }
+@media (max-width: 760px) {
+  .exhibit-strip > ol,
+  .exhibit-strip[role="tablist"] { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* An odd last cell takes the whole row. */
+  .exhibit-strip > ol > li:last-child:nth-child(odd),
+  .exhibit-strip[role="tablist"] > .exhibit-strip-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 .section-head {
   display: flex;
@@ -826,25 +890,44 @@ details.more code {
   color: var(--text);
 }
 
-/* ── Footer ───────────────────────────────────────────────────────────────── */
-.scripture-footer {
-  max-width: 62rem;
-  margin: 2.5rem auto 0;
-  padding: 1.5rem clamp(1rem, 4vw, 2rem) 2rem;
-  border-top: 1px solid var(--border);
-  text-align: center;
-  color: var(--text-muted);
-  font-size: 0.85rem;
+/* ── The end of the page: Further reading, Related demos, footer ────────────── */
+#further-reading,
+.related-demos,
+.scripture-footer { box-sizing: border-box; }
+#further-reading {
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 1.25rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
 }
+#further-reading h2,
+.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
+#further-reading > p { margin: 0 0 .85rem; color: var(--text-dim); line-height: 1.55; }
+#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
+#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
+#further-reading a { color: var(--text); text-decoration: underline; text-underline-offset: 0.12em; }
+.related-demos { margin: 0 0 1.5rem; }
+.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.related-demos a {
+  display: inline-block;
+  padding: .4rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--accent-text);
+  text-decoration: none;
+}
+.related-demos a:hover,
+.related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
+.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--text-dim); text-align: center; }
+.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
 .scripture-footer a {
   color: var(--accent-text);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
-.scripture-footer .scripture {
-  color: var(--text-dim);
-  margin-top: 0.6rem;
-  font-style: italic;
+@media (max-width: 480px) {
+  #further-reading { padding: 1rem .9rem .85rem; }
 }
 
 
@@ -852,20 +935,3 @@ details.more code {
 #architecture-lab label { display: block; margin-bottom: 0.5rem; }
 #architecture-lab .controls { flex-wrap: wrap; margin-block: 1rem; }
 #architecture-lab button[aria-pressed='true'] { border-width: 3px; }
-
-#further-reading, #further-reading * { box-sizing: border-box; }
-#further-reading {
-  width: calc(100% - 2rem);
-  max-width: 1100px;
-  margin: 1.5rem auto;
-  padding: 1rem;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--surface);
-  color: var(--text);
-  overflow-wrap: anywhere;
-}
-#further-reading h2 { margin-top: 0; }
-#further-reading ul { padding-left: 1.25rem; list-style: disc; }
-#further-reading li + li { margin-top: 0.9rem; }
-#further-reading a { color: var(--text); text-decoration: underline; text-underline-offset: 0.12em; }

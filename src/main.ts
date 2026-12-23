@@ -137,7 +137,7 @@ function intro(): HTMLElement {
 
 /* ── Exhibit A: the conversation and the wire ─────────────────────────────── */
 function exhibitA(): HTMLElement {
-  const section = el("section", { class: "section" });
+  const section = el("section", { class: "section", id: "exhibit-a" });
   section.append(
     el(
       "div",
@@ -282,7 +282,7 @@ function exhibitA(): HTMLElement {
 
 /* ── Exhibit B: the endpoint pivot ────────────────────────────────────────── */
 function exhibitB(): HTMLElement {
-  const section = el("section", { class: "section" });
+  const section = el("section", { class: "section", id: "exhibit-b" });
   section.append(
     el(
       "div",
@@ -356,7 +356,7 @@ function exhibitB(): HTMLElement {
 
 /* ── Exhibit C: verdict separation ────────────────────────────────────────── */
 function exhibitC(): HTMLElement {
-  const section = el("section", { class: "section" });
+  const section = el("section", { class: "section", id: "exhibit-c" });
   section.append(
     el(
       "div",
@@ -385,6 +385,49 @@ function exhibitD(): HTMLElement {
   return architectureView();
 }
 
+/* ── Exhibit strip ────────────────────────────────────────────────────────────
+   One jump link per exhibit, numbered 01 to 04 in page order, titled with the
+   exhibit's own heading. The number is aria-hidden, so a screen reader names
+   each link by its title alone. */
+function exhibitStrip(exhibits: HTMLElement[]): HTMLElement {
+  const list = el("ol", { role: "list" });
+  exhibits.forEach((section, index) => {
+    const title = section.querySelector(".section-title")?.textContent ?? "";
+    list.append(
+      el(
+        "li",
+        {},
+        el(
+          "a",
+          { class: "exhibit-strip-item", href: `#${section.id}` },
+          el("span", { class: "exhibit-strip-num", "aria-hidden": "true", text: String(index + 1).padStart(2, "0") }),
+          ` ${title}`,
+        ),
+      ),
+    );
+  });
+  return el("nav", { class: "exhibit-strip", "aria-label": "Exhibits" }, list);
+}
+
+/* The link of the exhibit being read carries aria-current="true": the last
+   exhibit whose top has passed a line just under the sticky top bar. */
+function trackExhibitStrip(strip: HTMLElement): void {
+  const links = Array.from(strip.querySelectorAll<HTMLAnchorElement>("a.exhibit-strip-item"));
+  const update = (): void => {
+    let current: HTMLAnchorElement | null = null;
+    for (const link of links) {
+      const target = document.getElementById(link.hash.slice(1));
+      if (target && target.getBoundingClientRect().top <= 96) current = link;
+    }
+    for (const link of links) {
+      if (link === current) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    }
+  };
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+}
 
 function scoping(): HTMLElement {
   const card = el("section", { class: "card scoping" });
@@ -608,7 +651,10 @@ async function main(): Promise<void> {
   session = await Session.create();
 
   clear(app);
-  app.append(hero(), intro(), exhibitA(), exhibitB(), exhibitC(), exhibitD(), scoping());
+  const exhibits = [exhibitA(), exhibitB(), exhibitC(), exhibitD()];
+  const strip = exhibitStrip(exhibits);
+  app.append(hero(), intro(), strip, ...exhibits, scoping());
+  trackExhibitStrip(strip);
 
   updateVerdicts();
   refreshControls();
