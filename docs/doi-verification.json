@@ -56,6 +56,57 @@
       "officialSource": "https://csrc.nist.gov/pubs/fips/197/final",
       "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.197-upd1",
       "note": "Catalog year is 2001; the DOI and official source identify the 2023 update. The catalog was not edited."
+    },
+    {
+      "catalogId": "CL172",
+      "doi": "10.1007/978-3-032-35428-0_8",
+      "title": "A Real-World Law-Enforcement Hack: The Case of Encrochat",
+      "authors": [
+        "Martin R. Albrecht",
+        "Sunoo Park",
+        "Michael A. Specter",
+        "Douglas Stebila"
+      ],
+      "year": "2026",
+      "venue": "Advances in Cryptology – CRYPTO 2026 (Lecture Notes in Computer Science)",
+      "citation": "Martin R. Albrecht, Sunoo Park, Michael A. Specter, Douglas Stebila. A Real-World Law-Enforcement Hack: The Case of Encrochat. Advances in Cryptology – CRYPTO 2026, Lecture Notes in Computer Science, 2026.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-032-35428-0_8",
+      "publisher": "Springer Science+Business Media",
+      "note": "OpenAlex holds no abstract for this chapter; the note states only what the title and the lab itself say."
+    },
+    {
+      "catalogId": "CL091",
+      "doi": "10.1109/sp63933.2026.00120",
+      "title": "Automated Formal Analysis of Signal's Double Ratchet: Attacks, Fixes and Security Proofs",
+      "authors": [
+        "Vincent Cheval",
+        "Charlie Jacomme",
+        "Jessica Richards"
+      ],
+      "year": "2026",
+      "venue": "2026 IEEE Symposium on Security and Privacy (SP)",
+      "citation": "Vincent Cheval, Charlie Jacomme, Jessica Richards. Automated Formal Analysis of Signal's Double Ratchet: Attacks, Fixes and Security Proofs. 2026 IEEE Symposium on Security and Privacy (SP), 2026.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sp63933.2026.00120",
+      "publisher": "IEEE Computer Society"
+    },
+    {
+      "catalogId": "CL12131",
+      "doi": "10.1145/3372297.3423354",
+      "title": "Clone Detection in Secure Messaging: Improving Post-Compromise Security in Practice",
+      "authors": [
+        "Cas J. F. Cremers",
+        "Jaiden Fairoze",
+        "Benjamin Kiesl",
+        "Aurora Naska"
+      ],
+      "year": "2020",
+      "venue": "Proceedings of the 2020 ACM SIGSAC Conference on Computer and Communications Security",
+      "citation": "Cas Cremers, Jaiden Fairoze, Benjamin Kiesl, Aurora Naska. Clone Detection in Secure Messaging: Improving Post-Compromise Security in Practice. Proceedings of the 2020 ACM SIGSAC Conference on Computer and Communications Security (CCS), 2020.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3372297.3423354",
+      "publisher": "Association for Computing Machinery"
     }
   ]
 }

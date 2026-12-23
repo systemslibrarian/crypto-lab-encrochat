@@ -99,12 +99,6 @@ npm run test:a11y   # just the accessibility half
 npm run test:claims # just the functional half
 ```
 
-## Related Demos
-
-- [cipher-museum](https://systemslibrarian.github.io/cipher-museum/) — real-world case studies of ciphers and how they fell.
-- [crypto-lab-x3dh-wire](https://systemslibrarian.github.io/crypto-lab-x3dh-wire/) — the X3DH initial key agreement that seeds a Double Ratchet.
-- [crypto-lab-ratchet-wire](https://systemslibrarian.github.io/crypto-lab-ratchet-wire/) — the Double Ratchet on the wire, step by step.
-
 ## Build & Verify
 
 - **Unit tests** (Vitest), colocated as `src/**/*.test.ts`, run in CI before deploy.
@@ -153,10 +147,30 @@ CI, so no specific latency figure is claimed here.
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **The Encrochat case study.** Martin R. Albrecht, Sunoo Park, Michael A. Specter, Douglas Stebila. A Real-World Law-Enforcement Hack: The Case of Encrochat. Advances in Cryptology – CRYPTO 2026, Lecture Notes in Computer Science, 2026. [doi:10.1007/978-3-032-35428-0_8](https://doi.org/10.1007/978-3-032-35428-0_8). The study this lab is based on, of how law enforcement hacked the Encrochat network; Exhibits A to C model the case as an implant that reads plaintext on the phones while the encrypted channel holds.
+- **Double Ratchet specification.** Trevor Perrin (ed.), Moxie Marlinspike, Rolfe Schmidt (revision 3+). The Double Ratchet Algorithm. Revision 4, 2025-11-04. [Official specification](https://signal.org/docs/specifications/doubleratchet/). The protocol this lab runs, from its designers: sections 2 and 3 define the symmetric-key and Diffie-Hellman ratchets that Exhibit A shows turning as chain +1 and DH step.
+- **Formal analysis and attacks on the Double Ratchet.** Vincent Cheval, Charlie Jacomme, Jessica Richards. Automated Formal Analysis of Signal's Double Ratchet: Attacks, Fixes and Security Proofs. 2026 IEEE Symposium on Security and Privacy (SP), 2026. [doi:10.1109/sp63933.2026.00120](https://doi.org/10.1109/sp63933.2026.00120). The first formal analysis of the whole Double Ratchet proves its post-compromise security and reports three forward-secrecy attacks, since fixed, which shows what attacking the ratchet itself takes, unlike the implant in Exhibit B.
+- **Clone attack on deployed Double Ratchet apps.** Cas Cremers, Jaiden Fairoze, Benjamin Kiesl, Aurora Naska. Clone Detection in Secure Messaging: Improving Post-Compromise Security in Practice. Proceedings of the 2020 ACM SIGSAC Conference on Computer and Communications Security (CCS), 2020. [doi:10.1145/3372297.3423354](https://doi.org/10.1145/3372297.3423354). An attacker who copies a phone's full state can later impersonate its owner in most apps built on the Double Ratchet, a gap between protocol and deployed app like the one Exhibit C shows; the paper also gives a ratchet that detects the clone.
 - **X25519 component.** A. Langley, M. Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016. [doi:10.17487/RFC7748](https://doi.org/10.17487/RFC7748). The curve and function specification for the X25519 key-agreement component.
 - **HKDF component.** Hugo Krawczyk, Pasi Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, 2010. [doi:10.17487/RFC5869](https://doi.org/10.17487/RFC5869). The extract-and-expand key-derivation specification.
 - **AES component.** National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated 2023. [doi:10.6028/NIST.FIPS.197-upd1](https://doi.org/10.6028/NIST.FIPS.197-upd1). The defining AES construction specification for the component named in the lab.
 
 <!-- END GENERATED FURTHER READING -->
 
-The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+The page and these lists share `src/reading.json` and `src/related.json`. Run `npm run reading:write` in the application directory after editing either; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Ratchet Wire](https://systemslibrarian.github.io/crypto-lab-ratchet-wire/)
+- [X3DH Wire](https://systemslibrarian.github.io/crypto-lab-x3dh-wire/)
+- [Key Mirror](https://systemslibrarian.github.io/crypto-lab-key-mirror/)
+- [Attestation Gate](https://systemslibrarian.github.io/crypto-lab-attestation-gate/)
+- [PQXDH Wire](https://systemslibrarian.github.io/crypto-lab-pqxdh-wire/)
+
+<!-- END GENERATED RELATED DEMOS -->
+
+Also see [cipher-museum](https://systemslibrarian.github.io/cipher-museum/) — real-world case studies of ciphers and how they fell.

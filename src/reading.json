@@ -1,5 +1,40 @@
 [
   {
+    "label": "The Encrochat case study",
+    "citation": "Martin R. Albrecht, Sunoo Park, Michael A. Specter, Douglas Stebila. A Real-World Law-Enforcement Hack: The Case of Encrochat. Advances in Cryptology – CRYPTO 2026, Lecture Notes in Computer Science, 2026.",
+    "doi": "10.1007/978-3-032-35428-0_8",
+    "catalogId": "CL172",
+    "checkedUtc": "2026-12-23",
+    "note": "The study this lab is based on, of how law enforcement hacked the Encrochat network; Exhibits A to C model the case as an implant that reads plaintext on the phones while the encrypted channel holds."
+  },
+  {
+    "label": "Double Ratchet specification",
+    "citation": "Trevor Perrin (ed.), Moxie Marlinspike, Rolfe Schmidt (revision 3+). The Double Ratchet Algorithm. Revision 4, 2025-11-04.",
+    "doi": null,
+    "officialSource": "https://signal.org/docs/specifications/doubleratchet/",
+    "linkLabel": "Official specification",
+    "noDoiReason": "No DOI is displayed for the cited specification; its official source and revision metadata are retained.",
+    "catalogId": "CL18655",
+    "checkedUtc": "2026-12-23",
+    "note": "The protocol this lab runs, from its designers: sections 2 and 3 define the symmetric-key and Diffie-Hellman ratchets that Exhibit A shows turning as chain +1 and DH step."
+  },
+  {
+    "label": "Formal analysis and attacks on the Double Ratchet",
+    "citation": "Vincent Cheval, Charlie Jacomme, Jessica Richards. Automated Formal Analysis of Signal's Double Ratchet: Attacks, Fixes and Security Proofs. 2026 IEEE Symposium on Security and Privacy (SP), 2026.",
+    "doi": "10.1109/sp63933.2026.00120",
+    "catalogId": "CL091",
+    "checkedUtc": "2026-12-23",
+    "note": "The first formal analysis of the whole Double Ratchet proves its post-compromise security and reports three forward-secrecy attacks, since fixed, which shows what attacking the ratchet itself takes, unlike the implant in Exhibit B."
+  },
+  {
+    "label": "Clone attack on deployed Double Ratchet apps",
+    "citation": "Cas Cremers, Jaiden Fairoze, Benjamin Kiesl, Aurora Naska. Clone Detection in Secure Messaging: Improving Post-Compromise Security in Practice. Proceedings of the 2020 ACM SIGSAC Conference on Computer and Communications Security (CCS), 2020.",
+    "doi": "10.1145/3372297.3423354",
+    "catalogId": "CL12131",
+    "checkedUtc": "2026-12-23",
+    "note": "An attacker who copies a phone's full state can later impersonate its owner in most apps built on the Double Ratchet, a gap between protocol and deployed app like the one Exhibit C shows; the paper also gives a ratchet that detects the clone."
+  },
+  {
     "label": "X25519 component",
     "citation": "A. Langley, M. Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016.",
     "doi": "10.17487/RFC7748",
